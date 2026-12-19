@@ -1,0 +1,63 @@
+# AI-SDLC-MultiAgent — model routing configuration
+#
+# Each department is assigned a (provider, model) pair.
+# The provider must be defined under the `providers:` section.
+# Environment variables can be referenced with ${VAR_NAME} syntax.
+
+routing:
+  planner:
+    provider: openrouter
+    model: google/gemini-2.5-flash
+
+  product:
+    provider: openrouter
+    model: anthropic/claude-sonnet-4
+
+  architecture:
+    provider: openrouter
+    model: openai/gpt-4.1
+
+  engineering:
+    provider: openrouter
+    model: google/gemini-2.5-pro
+
+  quality:
+    provider: openrouter
+    model: openai/gpt-4.1
+
+  delivery:
+    provider: openrouter
+    model: anthropic/claude-sonnet-4
+
+providers:
+  openrouter:
+    type: openai_compatible
+    api_key: "${OPENROUTER_API_KEY}"
+    base_url: "https://openrouter.ai/api/v1"
+
+  openai:
+    type: openai_compatible
+    api_key: "${OPENAI_API_KEY}"
+    base_url: "https://api.openai.com/v1"
+
+  anthropic:
+    type: anthropic
+    api_key: "${ANTHROPIC_API_KEY}"
+
+  gemini:
+    type: gemini
+    api_key: "${GEMINI_API_KEY}"
+
+  ollama:
+    type: openai_compatible
+    api_key: "ollama"
+    base_url: "http://localhost:11434/v1"
+
+fallback:
+  enabled: true
+  providers:
+    - openrouter
+    - openai
+    - anthropic
+    - gemini
+    - ollama

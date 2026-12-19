@@ -1,0 +1,12 @@
+# AI-SDLC-MultiAgent settings
+# This file overlays on top of .env variables.
+# Values here take precedence over defaults but .env still takes
+# precedence for sensitive values (API keys, etc.).
+
+approval_required: true
+max_retries: 3
+continue_on_error: false
+history_enabled: true
+
+# Uncomment to override the LLM model used by default
+# model_name: google/gemini-2.5-flash
